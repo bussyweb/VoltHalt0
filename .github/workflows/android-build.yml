@@ -1,0 +1,58 @@
+name: Android build
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [ui/professional-redesign]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source without third-party actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SOURCE_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        run: |
+          git clone --depth 1 --branch "$SOURCE_REF" "https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}.git" source
+          echo "SOURCE_DIR=$GITHUB_WORKSPACE/source" >> "$GITHUB_ENV"
+
+      - name: Select preinstalled JDK 17
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          java -version
+
+      - name: Install Gradle 8.4
+        run: |
+          curl --fail --location --retry 3 https://services.gradle.org/distributions/gradle-8.4-bin.zip -o "$RUNNER_TEMP/gradle.zip"
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-8.4/bin" >> "$GITHUB_PATH"
+          gradle --version
+
+      - name: Assemble debug APK
+        working-directory: source
+        run: |
+          gradle wrapper --gradle-version 8.4
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          test -s app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK as a prerelease asset
+        if: github.event_name != 'pull_request'
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="debug-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" app/build/outputs/apk/debug/app-debug.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "VoltHalt debug APK #${GITHUB_RUN_NUMBER}" \
+            --notes "Automated debug build from branch ui/professional-redesign. Install for testing; not a signed production release." \
+            --prerelease

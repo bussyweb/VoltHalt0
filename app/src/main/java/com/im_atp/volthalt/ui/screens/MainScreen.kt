@@ -802,12 +802,17 @@ private fun BatteryBar(level: Int, color: Color) {
     ) {
         repeat(segments) { index ->
             val filled = (segments - 1 - index) < filledSegments
+            val segmentAlpha by animateFloatAsState(
+                targetValue = if (filled) 1f else 0.16f,
+                animationSpec = tween(durationMillis = 420, easing = FastOutSlowInEasing),
+                label = "batterySegmentAlpha"
+            )
             Box(
                 modifier = Modifier
                     .width(12.dp)
                     .height(10.dp)
                     .clip(RoundedCornerShape(3.dp))
-                    .background(if (filled) color else color.copy(alpha = 0.15f))
+                    .background(color.copy(alpha = segmentAlpha))
             )
         }
     }

@@ -777,8 +777,8 @@ private fun BatteryStatusCard(level: Int, isCharging: Boolean) {
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
                 Box(Modifier.size(124.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(progress = { 1f }, modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceVariant, strokeWidth = 9.dp)
-                    CircularProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxSize().scale(if (isCharging) pulse else 1f), color = batteryColor, strokeWidth = 9.dp, trackColor = Color.Transparent)
+                    CircularProgressIndicator(progress = 1f, modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceVariant, strokeWidth = 9.dp)
+                    CircularProgressIndicator(progress = animatedProgress, modifier = Modifier.fillMaxSize().scale(if (isCharging) pulse else 1f), color = batteryColor, strokeWidth = 9.dp, trackColor = Color.Transparent)
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("$level%", fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-1.2).sp, color = MaterialTheme.colorScheme.onSurface)
                         Icon(if (isCharging) Icons.Default.BatteryChargingFull else Icons.Default.BatteryFull, contentDescription = null, tint = batteryColor, modifier = Modifier.size(20.dp))
@@ -792,7 +792,7 @@ private fun BatteryStatusCard(level: Int, isCharging: Boolean) {
                     }
                 }
             }
-            LinearProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)), color = batteryColor, trackColor = MaterialTheme.colorScheme.surfaceVariant)
+            LinearProgressIndicator(progress = animatedProgress, modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)), color = batteryColor, trackColor = MaterialTheme.colorScheme.surfaceVariant)
         }
     }
 }

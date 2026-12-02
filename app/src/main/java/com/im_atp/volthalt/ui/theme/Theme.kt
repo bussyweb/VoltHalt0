@@ -16,44 +16,44 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-// Dark theme — pitch-black OLED background with a periwinkle blue accent.
+// VoltHalt premium dark palette: deep navy surfaces with a calm mint accent.
 private val PitchBlackColorScheme = darkColorScheme(
-    primary            = Color(0xFFA5C0FF),
-    onPrimary          = Color(0xFF0F172A),
-    primaryContainer   = Color(0xFF2B334A),
-    onPrimaryContainer = Color(0xFFD8E2FF),
-    secondary          = Color(0xFF4CAF50),
-    onSecondary        = Color(0xFFFFFFFF),
-    tertiary           = Color(0xFFFB923C),
-    onTertiary         = Color(0xFF000000),
-    background         = Color(0xFF000000),
-    surface            = Color(0xFF1E2028),
-    surfaceVariant     = Color(0xFF272932),
-    onBackground       = Color(0xFFFFFFFF),
-    onSurface          = Color(0xFFFFFFFF),
-    onSurfaceVariant   = Color(0xFFC4C6D0),
-    outline            = Color(0xFF33353F),
-    outlineVariant     = Color(0xFF22242D)
+    primary            = Color(0xFF72E3C2),
+    onPrimary          = Color(0xFF062B25),
+    primaryContainer   = Color(0xFF164B42),
+    onPrimaryContainer = Color(0xFFB9F6E5),
+    secondary          = Color(0xFFA5B4FC),
+    onSecondary        = Color(0xFF18234A),
+    tertiary           = Color(0xFFFFB86B),
+    onTertiary         = Color(0xFF3A2108),
+    background         = Color(0xFF0A101B),
+    surface            = Color(0xFF121C2B),
+    surfaceVariant     = Color(0xFF1B293A),
+    onBackground       = Color(0xFFF4F7FB),
+    onSurface          = Color(0xFFF4F7FB),
+    onSurfaceVariant   = Color(0xFFB4C1D1),
+    outline            = Color(0xFF344458),
+    outlineVariant     = Color(0xFF26364A)
 )
 
-// Light theme — clean off-white background with a rich royal blue accent.
+// Clean light palette with teal accents and soft blue-grey surfaces.
 private val ProfessionalLightColorScheme = lightColorScheme(
-    primary            = Color(0xFF2563EB),
+    primary            = Color(0xFF087F70),
     onPrimary          = Color(0xFFFFFFFF),
-    primaryContainer   = Color(0xFFDBEAFE),
-    onPrimaryContainer = Color(0xFF1E40AF),
-    secondary          = Color(0xFF16A34A),
+    primaryContainer   = Color(0xFFB9F2E7),
+    onPrimaryContainer = Color(0xFF064E45),
+    secondary          = Color(0xFF4F5FA8),
     onSecondary        = Color(0xFFFFFFFF),
-    tertiary           = Color(0xFFEA580C),
+    tertiary           = Color(0xFFB65C12),
     onTertiary         = Color(0xFFFFFFFF),
-    background         = Color(0xFFFAFAFA),
+    background         = Color(0xFFF4F7FB),
     surface            = Color(0xFFFFFFFF),
-    surfaceVariant     = Color(0xFFF1F5F9),
-    onBackground       = Color(0xFF0F172A),
-    onSurface          = Color(0xFF0F172A),
-    onSurfaceVariant   = Color(0xFF64748B),
-    outline            = Color(0xFFE2E8F0),
-    outlineVariant     = Color(0xFFCBD5E1)
+    surfaceVariant     = Color(0xFFE9EFF5),
+    onBackground       = Color(0xFF142235),
+    onSurface          = Color(0xFF142235),
+    onSurfaceVariant   = Color(0xFF58697D),
+    outline            = Color(0xFFD6E0E9),
+    outlineVariant     = Color(0xFFE3EAF1)
 )
 
 @Composable

@@ -223,11 +223,10 @@ fun MainScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        text       = stringResource(R.string.app_name),
-                        fontWeight = FontWeight.Bold,
-                        fontSize   = 22.sp
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                        Text(stringResource(R.string.app_name), fontWeight = FontWeight.ExtraBold, fontSize = 21.sp, letterSpacing = (-0.4).sp)
+                        Text("SMART CHARGING COMPANION", fontWeight = FontWeight.Bold, fontSize = 9.sp, letterSpacing = 1.35.sp, color = MaterialTheme.colorScheme.primary)
+                    }
                 },
                 actions = {
                     IconButton(onClick = { coroutineScope.launch { shareApk(context) } }) {
@@ -257,7 +256,7 @@ fun MainScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 8.dp),
+                .padding(horizontal = 18.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Warn the user if battery optimization is still enabled, since that
@@ -328,12 +327,19 @@ fun MainScreen(
 
             BatteryStatusCard(level = batteryLevel, isCharging = isCharging)
 
-            Text(
-                text     = "Alarms",
-                style    = MaterialTheme.typography.labelLarge,
-                color    = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 4.dp, top = 8.dp)
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Your alarms", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+                    Text("Manage your battery alerts", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(50)) {
+                    Text("2 ALERTS", modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp), color = MaterialTheme.colorScheme.onPrimaryContainer, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.7.sp)
+                }
+            }
 
             val isDark    = isSystemInDarkTheme()
             val maxAccent = if (isDark) Color(0xFF4ADE80) else Color(0xFF15803D)
@@ -726,68 +732,67 @@ private fun PreviewOptionCard(
 
 @Composable
 private fun BatteryStatusCard(level: Int, isCharging: Boolean) {
-    val isDark       = isSystemInDarkTheme()
+    val isDark = isSystemInDarkTheme()
     val batteryColor = when {
-        level >= 70 -> if (isDark) Color(0xFF4ADE80) else Color(0xFF16A34A)
-        level >= 30 -> if (isDark) Color(0xFFFBBF24) else Color(0xFFD97706)
-        else        -> if (isDark) Color(0xFFF87171) else Color(0xFFDC2626)
+        level >= 70 -> if (isDark) Color(0xFF72E3C2) else Color(0xFF087F70)
+        level >= 30 -> if (isDark) Color(0xFFFFC66D) else Color(0xFFB7791F)
+        else -> if (isDark) Color(0xFFFF8585) else Color(0xFFCF4545)
     }
-
-    val gradientBrush = Brush.linearGradient(
-        colors = listOf(batteryColor.copy(alpha = 0.15f), batteryColor.copy(alpha = 0.04f))
+    val animatedProgress by animateFloatAsState(
+        targetValue = level.coerceIn(0, 100) / 100f,
+        animationSpec = tween(900, easing = FastOutSlowInEasing),
+        label = "batteryProgress"
     )
-
+    val pulseTransition = rememberInfiniteTransition(label = "chargingPulse")
+    val pulse by pulseTransition.animateFloat(
+        initialValue = 0.96f, targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1100, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "chargingPulseScale"
+    )
     Card(
-        modifier  = Modifier.fillMaxWidth(),
-        shape     = RoundedCornerShape(20.dp),
-        colors    = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border    = androidx.compose.foundation.BorderStroke(1.dp, batteryColor.copy(alpha = 0.25f)),
-        elevation = CardDefaults.cardElevation(0.dp)
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(gradientBrush)
-                .padding(24.dp)
+                .background(Brush.linearGradient(listOf(batteryColor.copy(alpha = if (isDark) 0.20f else 0.10f), MaterialTheme.colorScheme.surface)))
+                .padding(22.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier          = Modifier.fillMaxWidth()
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(72.dp)
-                        .background(batteryColor.copy(alpha = 0.12f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = if (isCharging) Icons.Default.BatteryChargingFull else Icons.Default.BatteryFull,
-                        contentDescription = null,
-                        tint     = batteryColor,
-                        modifier = Modifier.size(36.dp)
-                    )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("BATTERY OVERVIEW", fontSize = 10.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Live battery level", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                 }
-
-                Spacer(Modifier.width(20.dp))
-
-                Column {
-                    Text(
-                        text       = "$level%",
-                        fontSize   = 36.sp,
-                        fontWeight = FontWeight.Bold,
-                        color      = batteryColor
-                    )
-                    Text(
-                        text     = if (isCharging) "Charging" else "Not Charging",
-                        fontSize = 14.sp,
-                        color    = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                    )
+                Surface(color = if (isCharging) batteryColor.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(50)) {
+                    Row(Modifier.padding(horizontal = 11.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Box(Modifier.size(7.dp).clip(CircleShape).background(if (isCharging) batteryColor else MaterialTheme.colorScheme.onSurfaceVariant))
+                        Text(if (isCharging) "CHARGING" else "ON BATTERY", fontSize = 9.sp, letterSpacing = 0.6.sp, fontWeight = FontWeight.Bold, color = if (isCharging) batteryColor else MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
-
-                Spacer(Modifier.weight(1f))
-
-                BatteryBar(level = level, color = batteryColor)
             }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+                Box(Modifier.size(124.dp), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(progress = { 1f }, modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceVariant, strokeWidth = 9.dp)
+                    CircularProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxSize().scale(if (isCharging) pulse else 1f), color = batteryColor, strokeWidth = 9.dp, trackColor = Color.Transparent)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("$level%", fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-1.2).sp, color = MaterialTheme.colorScheme.onSurface)
+                        Icon(if (isCharging) Icons.Default.BatteryChargingFull else Icons.Default.BatteryFull, contentDescription = null, tint = batteryColor, modifier = Modifier.size(20.dp))
+                    }
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(if (isCharging) "Power connected" else "Charger disconnected", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                    Text(if (isCharging) "VoltHalt is reading your current battery level." else "Connect your charger to start charging.", style = MaterialTheme.typography.bodySmall, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Surface(color = batteryColor.copy(alpha = 0.12f), shape = RoundedCornerShape(10.dp)) {
+                        Text(if (level >= 80) "High charge" else if (level >= 30) "Good level" else "Low level", modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp), color = batteryColor, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+            LinearProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)), color = batteryColor, trackColor = MaterialTheme.colorScheme.surfaceVariant)
         }
     }
 }

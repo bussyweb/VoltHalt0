@@ -115,30 +115,21 @@ fun SetupScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text  = "Welcome to",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
-            )
-            Text(
-                text       = stringResource(R.string.app_name),
-                style      = MaterialTheme.typography.headlineLarge,
+                text = "Complete these steps",
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color      = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.onBackground
             )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
             Text(
-                text      = "Let's set up a few things to ensure your alarm works perfectly in the background.",
-                style     = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center,
-                color     = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f)
+                text = "Your permissions and setup status",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 SetupStepCard(
